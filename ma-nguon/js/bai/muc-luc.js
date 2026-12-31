@@ -1,0 +1,28 @@
+// Danh mục 24 bài theo SGK Kết nối tri thức. hiem: ít trường có điều kiện làm.
+const B = (id, mon, lop, bai, tenBai, ten, tai, hiem) => ({ id, mon, lop, bai: 'Bài ' + bai, tenBai, ten, tai, hiem });
+export const MUC = [
+  B('roi-tu-do', 'li', 10, 11, 'Thực hành: Đo gia tốc rơi tự do', 'Đo gia tốc rơi tự do', () => import('./roi-tu-do.js')),
+  B('chuyen-dong-nem', 'li', 10, 12, 'Chuyển động ném', 'Bắn bi: ném ngang và ném xiên', () => import('./chuyen-dong-nem.js')),
+  B('dinh-luat-2-newton', 'li', 10, 15, 'Định luật 2 Newton', 'Gia tốc, lực và khối lượng', () => import('./dinh-luat-2-newton.js')),
+  B('va-cham', 'li', 10, 30, 'Thực hành: Xác định động lượng của vật trước và sau va chạm', 'Va chạm trên đệm khí', () => import('./va-cham.js')),
+  B('kim-loai-voi-nuoc', 'hoa', 10, 6, 'Xu hướng biến đổi một số tính chất của nguyên tử các nguyên tố trong một chu kì và trong một nhóm', 'Kim loại gặp nước', () => import('./kim-loai-voi-nuoc.js'), 1),
+  B('bien-thien-enthalpy', 'hoa', 10, 17, 'Biến thiên enthalpy trong các phản ứng hoá học', 'Phản ứng tỏa nhiệt, thu nhiệt', () => import('./bien-thien-enthalpy.js')),
+  B('toc-do-phan-ung', 'hoa', 10, 19, 'Tốc độ phản ứng', 'Dấu X biến mất', () => import('./toc-do-phan-ung.js')),
+  B('nhan-biet-halide', 'hoa', 10, 22, 'Hydrogen halide. Muối halide', 'Nhận biết ion halide', () => import('./nhan-biet-halide.js')),
+  B('con-lac-lo-xo', 'li', 11, 3, 'Vận tốc, gia tốc trong dao động điều hoà', 'Con lắc lò xo và ba đồ thị', () => import('./con-lac-lo-xo.js')),
+  B('giao-thoa-song', 'li', 11, 12, 'Giao thoa sóng', 'Giao thoa sóng nước', () => import('./giao-thoa-song.js'), 1),
+  B('toc-do-am', 'li', 11, 15, 'Thực hành: Đo tốc độ truyền âm', 'Đo tốc độ truyền âm', () => import('./toc-do-am.js')),
+  B('suat-dien-dong', 'li', 11, 26, 'Thực hành: Đo suất điện động và điện trở trong của pin điện hoá', 'Suất điện động và điện trở trong', () => import('./suat-dien-dong.js')),
+  B('can-bang-no2', 'hoa', 11, 1, 'Khái niệm về cân bằng hoá học', 'Khí nâu đổi màu theo nhiệt độ', () => import('./can-bang-no2.js'), 1),
+  B('chuan-do', 'hoa', 11, 2, 'Cân bằng trong dung dịch nước', 'Chuẩn độ acid bằng base', () => import('./chuan-do.js')),
+  B('tia-phun-ammonia', 'hoa', 11, 5, 'Ammonia. Muối ammonium', 'Tia phun ammonia', () => import('./tia-phun-ammonia.js'), 1),
+  B('trang-bac', 'hoa', 11, 23, 'Hợp chất carbonyl', 'Tráng gương bạc', () => import('./trang-bac.js'), 1),
+  B('nhiet-dung-rieng', 'li', 12, 4, 'Nhiệt dung riêng', 'Đo nhiệt dung riêng của nước', () => import('./nhiet-dung-rieng.js')),
+  B('chat-khi', 'li', 12, 9, 'Định luật Boyle', 'Nén khí: Boyle và Charles', () => import('./chat-khi.js')),
+  B('cam-ung-dien-tu', 'li', 12, 16, 'Từ thông. Hiện tượng cảm ứng điện từ', 'Nam châm sinh ra dòng điện', () => import('./cam-ung-dien-tu.js')),
+  B('phong-xa', 'li', 12, 23, 'Hiện tượng phóng xạ', 'Phóng xạ và chu kì bán rã', () => import('./phong-xa.js'), 1),
+  B('glucose', 'hoa', 12, 4, 'Giới thiệu về carbohydrate. Glucose và fructose', 'Glucose với Cu(OH)₂', () => import('./glucose.js')),
+  B('pin-galvani', 'hoa', 12, 15, 'Thế điện cực và nguồn điện hoá học', 'Pin Galvani', () => import('./pin-galvani.js')),
+  B('dien-phan', 'hoa', 12, 16, 'Điện phân', 'Điện phân dung dịch', () => import('./dien-phan.js')),
+  B('mau-ngon-lua', 'hoa', 12, 24, 'Nguyên tố nhóm IA', 'Màu ngọn lửa kim loại', () => import('./mau-ngon-lua.js'), 1),
+];

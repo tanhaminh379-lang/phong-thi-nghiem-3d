@@ -1,0 +1,13 @@
+// Đóng gói web vào dist/ để đưa lên GitHub Pages: npm run build
+// Mã chia thành nhiều mảnh, tên có mã băm; bài nào, mô hình nào cần tới mới tải. Kiểu chữ và CSS nằm sẵn trong index.html để trang hiện ngay.
+import { build, transform } from 'esbuild'; import fs from 'node:fs'; import path from 'node:path'; import { gzipSync } from 'node:zlib'; import { root } from './may-chu.mjs';
+const dist = path.join(root, 'dist'), doc = f => fs.readFileSync(path.join(root, f), 'utf8'), nho = f => gzipSync(fs.readFileSync(f)).length / 1024;
+fs.rmSync(dist, { recursive: true, force: true }); fs.mkdirSync(dist, { recursive: true });
+const { metafile: { outputs } } = await build({ entryPoints: { app: path.join(root, 'js/main.js') }, absWorkingDir: root, outdir: 'dist/ma', bundle: true, splitting: true, format: 'esm', target: 'es2022', minify: true, charset: 'utf8', legalComments: 'none', metafile: true, entryNames: '[name]-[hash]', chunkNames: '[name]-[hash]',
+  alias: { three: path.join(root, 'node_modules/three/build/three.module.js'), 'three/addons': path.join(root, 'node_modules/three/examples/jsm') } });
+const vao = Object.keys(outputs).find(f => outputs[f].entryPoint === 'js/main.js'), can = new Set(), gom = f => { if (can.has(f)) return; can.add(f); for (const i of outputs[f].imports) if (i.kind === 'import-statement') gom(i.path); }; gom(vao);
+const css = (await transform(doc('css/fonts.css') + doc('css/style.css'), { loader: 'css', minify: true, charset: 'utf8', legalComments: 'none' })).code.replaceAll('../', ''), web = f => f.replace('dist/', '');
+let h = doc('index.html').replace(/<link rel="stylesheet"[^>]*>\n?/g, '').replace(/<script type="importmap">[\s\S]*?<\/script>\n?/, () => `<style>${css}</style>\n${[...can].map(f => `<link rel="modulepreload" href="${web(f)}">`).join('\n')}\n${['latin', 'vietnamese'].map(k => `<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/saira-${k}-700-normal.woff2">`).join('\n')}\n`).replace('js/main.js', web(vao));
+for (const x of ['cdn.jsdelivr', 'href="css/', 'src="js/', 'importmap']) if (h.includes(x)) throw new Error('còn sót: ' + x);
+fs.writeFileSync(path.join(dist, 'index.html'), h); fs.writeFileSync(path.join(dist, '.nojekyll'), ''); for (const d of ['fonts', 'img']) fs.cpSync(path.join(root, d), path.join(dist, d), { recursive: true });
+const dau = [...can].reduce((s, f) => s + nho(path.join(root, f)), 0); console.log(`${Object.keys(outputs).length} mảnh mã; mở web tải ${dau.toFixed(0)} KB mã và ${nho(path.join(dist, 'index.html')).toFixed(0)} KB trang (đã nén), trong đó mảnh nặng nhất: ${[...can].map(f => [web(f), nho(path.join(root, f))]).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([f, k]) => `${f} ${k.toFixed(0)}`).join(', ')}`);

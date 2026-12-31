@@ -1,0 +1,4 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import fs from 'node:fs';
+const nguon = fs.readFileSync(new URL('../js/ui/chart.js', import.meta.url), 'utf8'), sangLen = new Function(/function sangLen\(m\) \{[\s\S]*?\n\}/.exec(nguon)[0] + ';return sangLen')();
+const sang = m => { const c = m.startsWith('#') ? m.slice(1).match(/../g).map(x => parseInt(x, 16)) : m.match(/\d+/g).map(Number); return c.reduce((a, v, i) => a + (v / 255) ** 2.2 * [.2126, .7152, .0722][i], 0); };
+test('nền tối: mọi màu nét đủ nổi trên thẻ #1a2a34 (tương phản từ 3)', () => { const the = sang('#1a2a34'); for (const m of ['#000000', '#0d1a22', '#cf3c10', '#0077ad', '#137a3e', '#17693f', '#4a2220', '#35d46a', '#ffffff']) assert.ok((sang(sangLen(m)) + .05) / (the + .05) >= 3, m); assert.equal(sangLen('#ffffff'), 'rgb(255,255,255)'); assert.equal(sangLen('rgb(1,2,3)'), 'rgb(1,2,3)'); });
