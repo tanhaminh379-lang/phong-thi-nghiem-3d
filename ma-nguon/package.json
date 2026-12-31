@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "node tests/dong-goi.mjs",
+    "mot-tep": "node tests/dong-goi.mjs mot-tep",
     "test": "node --test tests/*.test.mjs",
     "duyet": "node tests/duyet.mjs && node tests/lam-bai.mjs && node tests/ban.mjs && node tests/thu-thach.mjs && node tests/chuyen-canh.mjs && node tests/song.mjs"
   },

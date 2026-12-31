@@ -22,6 +22,8 @@ npm run build
 
 Lệnh cuối tạo thư mục `ma-nguon/dist/`. Chép mọi thứ trong đó ra gốc kho (thay `index.html`, `ma/`, `img/`, `fonts/` cũ), rồi commit. Khoảng một phút sau web đổi theo.
 
+Cần bản mở được khi không có mạng thì chạy `npm run mot-tep`: cả web nằm trong một tệp `ma-nguon/dist-mot-tep/phong-thi-nghiem-3d.html`, bấm đúp là chạy.
+
 Cấu trúc mã, cách thêm bài, thêm phản ứng, nướng lại mô hình thu nhỏ: xem `ma-nguon/docs/thiet-ke.md`.
 
 ## Thư viện dùng

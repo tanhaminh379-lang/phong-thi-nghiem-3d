@@ -59,6 +59,7 @@ Viết bằng ES module thuần, dùng three.js, Preact, htm, cannon-es. Mở `i
 - `npm test`: phương trình cân bằng, pH, góc liên kết, định luật khúc xạ, quỹ đạo, khí lí tưởng, 118 nguyên tố, câu đố, dữ liệu 24 bài.
 - `npm run duyet`: mở mọi trang trên trình duyệt thật, làm trọn 24 bài, dùng thử 10 bàn, giải mọi thử thách, đi mọi đường chuyển cảnh. Thêm `DIST=1` phía trước để thử bản đã đóng gói.
 - `npm run build`: đóng gói vào `dist/`. Mã chia mảnh, tên có mã băm, bài nào cần mới tải.
+- `npm run mot-tep`: cả web trong một tệp `dist-mot-tep/phong-thi-nghiem-3d.html`, mở thẳng từ máy khi không có mạng.
 
 Địa chỉ web thêm `?tay` để chạy từng bước bằng tay (kiểm thử dùng), `?song` để chạy thật mà vẫn có `window.__lab`.
 
