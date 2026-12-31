@@ -40,5 +40,5 @@ export function Sanh({ an, co, den, doiDen }) {
       <a class="phim lon chinh" href=${'#' + m.id}>${m.lop ? 'Vào bài' : 'Vào bàn'}<${Icon} n="toi" /></a><${Moc} ds=${ds} i=${i} khu=${khu} /></section>
     <nav class="khu3" role="tablist" aria-label="Khu">${KHU.map(([k, t, ic]) => html`<button class=${`phim ${k}`} role="tab" aria-selected=${k === khu} onClick=${() => { snd.click(); chuyen.doiKhu(k); }}><${Icon} n=${ic} />${t}</button>`)}</nav>
     ${daXong > 0 && html`<p class="dem">${daXong}/${MUC.length} bài đã làm</p>`}
-  </main>${ml && html`<${MucLuc} dong=${() => setMl(!co)} />`}`;
+  </main>${ml && !an && html`<${MucLuc} dong=${() => setMl(!co)} />`}`;
 }

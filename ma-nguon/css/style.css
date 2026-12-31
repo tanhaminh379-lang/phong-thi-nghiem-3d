@@ -32,7 +32,7 @@ box-shadow:inset 0 1.5px 0 var(--bong),0 var(--d) 0 var(--canh),0 calc(var(--d) 
 /* ---- Sảnh ---- */
 .sanh{position:absolute;inset:0;transition:visibility 0s .3s}
 .sanh>header::before{content:"";position:absolute;z-index:-1;inset:0 0 -1.6rem;background:linear-gradient(var(--nen) 42%,transparent)}.sanh>header{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:.6rem;padding:max(.8rem,env(safe-area-inset-top)) 1rem .5rem;transition:transform .42s var(--em),opacity .3s}
-.dau{width:2.6rem;height:2.6rem;flex:none}.sanh header>div{margin-right:auto}.sanh h1{font-size:1.18rem}.sanh header p{color:var(--mo);font-size:.84rem;line-height:1.35}
+.dau{width:2.6rem;height:2.6rem;flex:none}.sanh header>div{margin-right:auto}.sanh h1{font-size:1.18rem}.sanh header p{color:var(--mo);font-size:.84rem;line-height:1.35}@media(max-width:389px){.sanh h1{font-size:1.04rem;white-space:nowrap}.sanh header p{display:none}}
 .o_{position:absolute;left:1.1rem;right:1.1rem;bottom:calc(5.6rem + env(safe-area-inset-bottom,0px));display:grid;gap:1.05rem;transition:transform .42s var(--em),opacity .26s}
 .ten{display:grid;align-content:end;min-height:6.1rem}.ten>div{animation:len_ .34s var(--em)}@keyframes len_{from{opacity:0;transform:translateY(.7rem)}}
 .ten h2{font-size:clamp(2rem,9.6vw,3.3rem);font-weight:700;line-height:.98;letter-spacing:-.012em}.ten p{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .7rem;color:var(--mo);margin-top:.5rem;font-size:1.02rem}.ten b,.the em{font:600 .86rem/1.5 var(--dau);background:var(--khoi);color:#fff;border-radius:.55rem;padding:.06rem .6rem;display:inline-flex;align-items:center;gap:.3rem}[data-den=toi] .ten b{background:var(--mat2)}.ten .da{background:var(--sang)!important;color:#06130b}
